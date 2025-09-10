@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      gap: 20px;
+      max-width: 1000px;
+      width: 100%;
+    }
+    .form-section, .resume-preview {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      flex: 1;
+    }
+    .form-section h2, .resume-preview h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .form-section input, .form-section textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .resume-preview {
+      border-left: 3px solid #007bff;
+    }
+    .resume-preview h3 {
+      color: #007bff;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Form Section -->
+    <div class="form-section">
+      <h2>Fill Your Details</h2>
+      <input type="text" id="name" placeholder="Your Name" oninput="updateResume()">
+      <input type="text" id="title" placeholder="Job Title" oninput="updateResume()">
+      <textarea id="about" placeholder="About You" oninput="updateResume()"></textarea>
+      <input type="text" id="skills" placeholder="Skills (comma separated)" oninput="updateResume()">
+    </div>
+
+    <!-- Resume Preview Section -->
+    <div class="resume-preview">
+      <h2 id="r-name">Your Name</h2>
+      <h3 id="r-title">Job Title</h3>
+      <p id="r-about">Short description will appear here...</p>
+      <h3>Skills</h3>
+      <ul id="r-skills">
+        <li>Sample Skill</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function updateResume() {
+      document.getElementById("r-name").innerText = 
+        document.getElementById("name").value || "Your Name";
+      document.getElementById("r-title").innerText = 
+        document.getElementById("title").value || "Job Title";
+      document.getElementById("r-about").innerText = 
+        document.getElementById("about").value || "Short description will appear here...";
+      
+      let skills = document.getElementById("skills").value.split(",");
+      let skillsList = skills.map(skill => skill.trim()).filter(s => s.length > 0);
+      document.getElementById("r-skills").innerHTML = 
+        skillsList.map(s => <li>${s}</li>).join("") || "<li>Sample Skill</li>";
+    }
+  </script>
+</body>
+</html>
